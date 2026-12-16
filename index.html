@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои игры на Scratch</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      padding: 30px 15px;
+    }
+    header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 35px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    header p {
+      color: #475569;
+      font-size: 16px;
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .game-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .game-card h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .frame-wrapper {
+      width: 100%;
+      aspect-ratio: 485 / 402;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+    .frame-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .game-desc {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Мои игры на Scratch</h1>
+    <p>Нажмите на зелёный флажок внутри окна, чтобы начать игру</p>
+  </header>
+
+  <main class="games-grid">
+
+    <!-- КАРТОЧКА ИГРЫ №1 (через сайт Scratch) -->
+    <div class="game-card">
+      <h2>Поймай букву</h2>
+      <div class="frame-wrapper">
+        <!-- Замените 10128407 на ID вашего проекта на scratch.mit.edu -->
+        <iframe src="https://mit.edu" allowtransparency="true" scrolling="no" allowfullscreen></iframe>
+      </div>
+      <p class="game-desc">Управление: нажимайте нужные буквы на клавиатуре или кликайте мышкой.</p>
+    </div>
+
+    <!-- КАРТОЧКА ИГРЫ №2 (если упаковали игру в отдельный файл game2.html через TurboWarp) -->
+    <div class="game-card">
+      <h2>Вторая игра</h2>
+      <div class="frame-wrapper">
+        <!-- Просто загрузите game2.html в тот же репозиторий рядом с index.html -->
+        <iframe src="game2.html" scrolling="no" allowfullscreen></iframe>
+      </div>
+      <p class="game-desc">Краткое описание правил или управления для второй игры.</p>
+    </div>
+
+  </main>
+
+</body>
+</html>
