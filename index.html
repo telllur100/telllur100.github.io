@@ -63,6 +63,21 @@
       height: 100%;
       border: none;
     }
+    .fullscreen-btn {
+      margin-top: 12px;
+      padding: 8px 16px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .fullscreen-btn:hover {
+      background-color: #1d4ed8;
+    }
     .game-desc {
       margin-top: 12px;
       font-size: 14px;
@@ -81,27 +96,40 @@
 
   <main class="games-grid">
 
-    <!-- КАРТОЧКА ИГРЫ №1 (через сайт Scratch) -->
+    <!-- КАРТОЧКА ИГРЫ №1 -->
     <div class="game-card">
       <h2>Поймай букву</h2>
       <div class="frame-wrapper">
-        <!-- Замените 10128407 на ID вашего проекта на scratch.mit.edu -->
-       <iframe src="https://scratch.mit.edu/projects/1452006870/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+        <!-- Вставьте ID первой игры вместо ВАШ_ID_1 -->
+        <iframe src="https://scratch.mit.edu/projects/1452006870/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
       </div>
+      <button class="fullscreen-btn" onclick="openFullscreen(this)">⛶ На весь экран</button>
       <p class="game-desc">Управление: нажимайте нужные буквы на клавиатуре или кликайте мышкой.</p>
     </div>
 
-    <!-- КАРТОЧКА ИГРЫ №2 (если упаковали игру в отдельный файл game2.html через TurboWarp) -->
+    <!-- КАРТОЧКА ИГРЫ №2 -->
     <div class="game-card">
       <h2>Вторая игра</h2>
       <div class="frame-wrapper">
-        <!-- Просто загрузите game2.html в тот же репозиторий рядом с index.html -->
+        <!-- Вставьте ID второй игры вместо ВАШ_ID_2 -->
         <iframe src="https://scratch.mit.edu/projects/1452027980/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
       </div>
+      <button class="fullscreen-btn" onclick="openFullscreen(this)">⛶ На весь экран</button>
       <p class="game-desc">Краткое описание правил или управления для второй игры.</p>
     </div>
 
   </main>
+
+  <script>
+    function openFullscreen(button) {
+      const iframe = button.previousElementSibling.querySelector('iframe');
+      if (iframe.requestFullscreen) {
+        iframe.requestFullscreen();
+      } else if (iframe.webkitRequestFullscreen) {
+        iframe.webkitRequestFullscreen();
+      }
+    }
+  </script>
 
 </body>
 </html>
