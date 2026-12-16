@@ -51,33 +51,70 @@
       margin-bottom: 12px;
       text-align: center;
     }
+
+    /* Контейнер-обёртка: шапка + игра (именно он разворачивается на весь экран) */
+    .player-container {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Верхняя шапка в стиле Scratch */
+    .player-header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      background-color: #e9eef2;
+      padding: 6px 10px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    /* Кнопка переключения экрана */
+    .fs-toggle-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #334155;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .fs-toggle-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
     .frame-wrapper {
       width: 100%;
       aspect-ratio: 485 / 402;
-      border-radius: 8px;
-      overflow: hidden;
       background: #e2e8f0;
     }
     .frame-wrapper iframe {
       width: 100%;
       height: 100%;
       border: none;
+      display: block;
     }
-    .fullscreen-btn {
-      margin-top: 12px;
-      padding: 8px 16px;
-      background-color: #2563eb;
-      color: #ffffff;
+
+    /* Стили, когда контейнер открыт на весь экран */
+    .player-container:fullscreen {
+      border-radius: 0;
       border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.2s;
+      background: #f0f4f8;
     }
-    .fullscreen-btn:hover {
-      background-color: #1d4ed8;
+    .player-container:fullscreen .frame-wrapper {
+      flex: 1;
+      aspect-ratio: auto;
+      height: calc(100vh - 42px);
     }
+
     .game-desc {
       margin-top: 12px;
       font-size: 14px;
@@ -99,36 +136,90 @@
     <!-- КАРТОЧКА ИГРЫ №1 -->
     <div class="game-card">
       <h2>Поймай букву</h2>
-      <div class="frame-wrapper">
-        <!-- Вставьте ID первой игры вместо ВАШ_ID_1 -->
-        <iframe src="https://scratch.mit.edu/projects/1452006870/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+      <div class="player-container">
+        <div class="player-header">
+          <button class="fs-toggle-btn" onclick="toggleFullscreen(this)" title="Полноэкранный режим">
+            <!-- Иконка развернуть -->
+            <svg class="icon-expand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <!-- Иконка свернуть (скрыта по умолчанию) -->
+            <svg class="icon-compress" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <polyline points="4 14 10 14 10 20"></polyline>
+              <polyline points="20 10 14 10 14 4"></polyline>
+              <line x1="14" y1="10" x2="21" y2="3"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="frame-wrapper">
+          <!-- Вставьте ID первой игры вместо ВАШ_ID_1 -->
+          <iframe src="https://scratch.mit.edu/projects/1452006870/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+        </div>
       </div>
-      <button class="fullscreen-btn" onclick="openFullscreen(this)">⛶ На весь экран</button>
       <p class="game-desc">Управление: нажимайте нужные буквы на клавиатуре или кликайте мышкой.</p>
     </div>
 
     <!-- КАРТОЧКА ИГРЫ №2 -->
     <div class="game-card">
       <h2>Вторая игра</h2>
-      <div class="frame-wrapper">
-        <!-- Вставьте ID второй игры вместо ВАШ_ID_2 -->
-        <iframe src="https://scratch.mit.edu/projects/1452027980/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+      <div class="player-container">
+        <div class="player-header">
+          <button class="fs-toggle-btn" onclick="toggleFullscreen(this)" title="Полноэкранный режим">
+            <svg class="icon-expand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <svg class="icon-compress" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <polyline points="4 14 10 14 10 20"></polyline>
+              <polyline points="20 10 14 10 14 4"></polyline>
+              <line x1="14" y1="10" x2="21" y2="3"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="frame-wrapper">
+          <!-- Вставьте ID второй игры вместо ВАШ_ID_2 -->
+          <iframe src="https://scratch.mit.edu/projects/1452027980/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+        </div>
       </div>
-      <button class="fullscreen-btn" onclick="openFullscreen(this)">⛶ На весь экран</button>
       <p class="game-desc">Краткое описание правил или управления для второй игры.</p>
     </div>
 
   </main>
 
   <script>
-    function openFullscreen(button) {
-      const iframe = button.previousElementSibling.querySelector('iframe');
-      if (iframe.requestFullscreen) {
-        iframe.requestFullscreen();
-      } else if (iframe.webkitRequestFullscreen) {
-        iframe.webkitRequestFullscreen();
+    function toggleFullscreen(button) {
+      const container = button.closest('.player-container');
+
+      if (!document.fullscreenElement) {
+        if (container.requestFullscreen) {
+          container.requestFullscreen();
+        } else if (container.webkitRequestFullscreen) {
+          container.webkitRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
       }
     }
+
+    // Автоматически меняем иконку (развернуть / свернуть), даже если вышли по Esc
+    document.addEventListener('fullscreenchange', () => {
+      document.querySelectorAll('.player-container').forEach(container => {
+        const isCurrentFs = document.fullscreenElement === container;
+        container.querySelector('.icon-expand').style.display = isCurrentFs ? 'none' : 'block';
+        container.querySelector('.icon-compress').style.display = isCurrentFs ? 'block' : 'none';
+      });
+    });
   </script>
 
 </body>
