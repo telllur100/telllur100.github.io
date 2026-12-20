@@ -4,132 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Мои игры на разных движках</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #f0f4f8;
-      color: #1e293b;
-    }
-
-    /* Горизонтальное меню */
-    .top-nav {
-      background-color: #ffffff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-      padding: 12px 15px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .nav-list {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .nav-btn {
-      background-color: #e2e8f0;
-      color: #334155;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s, color 0.2s;
-    }
-    .nav-btn:hover {
-      background-color: #cbd5e1;
-    }
-    .nav-btn.active {
-      background-color: #2563eb;
-      color: #ffffff;
-    }
-
-    /* Основной контейнер */
-    .container {
-      padding: 30px 15px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto 30px;
-    }
-    h1 {
-      font-size: 28px;
-      margin-bottom: 8px;
-      color: #0f172a;
-    }
-    header p {
-      color: #475569;
-      font-size: 16px;
-    }
-
-    /* Вкладки страниц */
-    .tab-page {
-      display: none;
-    }
-    .tab-page.active {
-      display: block;
-    }
-
-    /* Сетка и карточки игр (одинаковый формат для всех движков) */
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 25px;
-    }
-    .game-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .game-card h2 {
-      font-size: 20px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-    .frame-wrapper {
-      width: 100%;
-      aspect-ratio: 485 / 402;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #e2e8f0;
-    }
-    .frame-wrapper iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-    .game-desc {
-      margin-top: 12px;
-      font-size: 14px;
-      color: #64748b;
-      text-align: center;
-      line-height: 1.4;
-    }
-    .empty-box {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 40px 20px;
-      text-align: center;
-      color: #64748b;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -153,23 +28,25 @@
         <p>Нажмите на зелёный флажок внутри окна, чтобы начать игру</p>
       </header>
       <div class="games-grid">
+
+        <!-- КАРТОЧКА ИГРЫ №1 -->
         <div class="game-card">
           <h2>Поймай букву</h2>
           <div class="frame-wrapper">
-            <!-- Вставьте ID первой игры вместо ВАШ_ID_1 -->
             <iframe src="https://scratch.mit.edu/projects/1452006870/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
           </div>
           <p class="game-desc">Управление: нажимайте нужные буквы на клавиатуре или кликайте мышкой.</p>
         </div>
 
+        <!-- КАРТОЧКА ИГРЫ №2 -->
         <div class="game-card">
           <h2>Вторая игра</h2>
           <div class="frame-wrapper">
-            <!-- Вставьте ID второй игры вместо ВАШ_ID_2 -->
             <iframe src="https://scratch.mit.edu/projects/1452027980/embed" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
           </div>
           <p class="game-desc">Краткое описание правил или управления для второй игры.</p>
         </div>
+
       </div>
     </section>
 
@@ -180,7 +57,7 @@
         <p>HTML5-игры, работающие прямо на этом хостинге</p>
       </header>
       <div class="games-grid">
-        <!-- Тестовая рабочая игра (можно заменить на свою из GDevelop) -->
+
         <div class="game-card">
           <h2>Тестовая аркада (Демо)</h2>
           <div class="frame-wrapper">
@@ -202,7 +79,7 @@
                   let score = 0, box = { x: 180, y: 130, s: 44, vx: 3, vy: 2.5 };
                   c.addEventListener("pointerdown", e => {
                     const r = c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-                    if (mx >= box.x && mx <= box.x + box.s && my >= box.y && my <= box.y + box.s) {
+                    if (mx >= box.x && mx <= box.x + box.s && my >= box.y && my >= box.y + box.s) {
                       score++; document.getElementById("score").textContent = score;
                       box.x = Math.random() * (c.width - box.s); box.y = Math.random() * (c.height - box.s);
                       box.vx = (Math.random() > 0.5 ? 1 : -1) * (2.5 + score * 0.2);
@@ -226,15 +103,14 @@
           <p class="game-desc">Пример встроенной HTML5-игры в окне формата 485×402.</p>
         </div>
 
-        <!-- Карточка под вашу будущую игру из GDevelop 5 -->
         <div class="game-card">
           <h2>Моя игра из GDevelop 5</h2>
           <div class="frame-wrapper">
-            <!-- Когда загрузите папку gdevelop-game1 в репозиторий, она откроется здесь -->
             <iframe src="gdevelop-game1/index.html" scrolling="no" allowfullscreen></iframe>
           </div>
           <p class="game-desc">Сюда подгрузится игра из папки <b>gdevelop-game1</b>.</p>
         </div>
+
       </div>
     </section>
 
